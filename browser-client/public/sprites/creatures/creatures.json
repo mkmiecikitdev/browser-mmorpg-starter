@@ -1,0 +1,21 @@
+[
+    {
+        "typeId": "0x00",
+        "key": "player",
+        "fileName": "player.png",
+        "yOffset": -64
+    },
+    {
+        "typeId": "0x01",
+        "key": "brown_snake",
+        "fileName": "brown_snake.png",
+        "yOffset": -20
+    },
+    {
+        "typeId": "0x02",
+        "key": "ozzy_cat",
+        "fileName": "ozzy_cat.png",
+        "xScale": 0.7,
+        "yScale": 0.7
+    }
+]

@@ -1,0 +1,28 @@
+[
+    {
+        "typeId": "0x00",
+        "key": "grass",
+        "fileName": "grass_tile_nice.png"
+    },
+    {
+        "typeId": "0x01",
+        "key": "water",
+        "fileName": "water_tile_anim.png",
+        "anim": "true"
+    },
+    {
+        "typeId": "0x02",
+        "key": "pavement",
+        "fileName": "pavement_tile.png"
+    },
+    {
+        "typeId": "0x03",
+        "key": "black_plate",
+        "fileName": "black_plate_tile.png"
+    },
+    {
+        "typeId": "0x04",
+        "key": "sand",
+        "fileName": "sand_tile.png"
+    }
+]

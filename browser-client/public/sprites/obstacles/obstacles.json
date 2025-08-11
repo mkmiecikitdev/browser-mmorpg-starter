@@ -1,0 +1,134 @@
+[
+    {
+        "typeId": "0x00",
+        "key": "tree_1",
+        "fileName": "tree_1.png",
+        "yOffset": -64
+    },
+    {
+        "typeId": "0x01",
+        "key": "tree_2",
+        "fileName": "tree_2.png",
+        "yOffset": -64,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x02",
+        "key": "tree_3",
+        "fileName": "tree_3.png",
+        "yOffset": -64,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x03",
+        "key": "tree_4",
+        "fileName": "tree_4.png",
+        "yOffset": -20,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x04",
+        "key": "tree_5_big",
+        "fileName": "tree_5_big.png",
+        "yOffset": -64,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x05",
+        "key": "tree_6_big",
+        "fileName": "tree_6_big.png",
+        "yOffset": -64,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x06",
+        "key": "palm_1_big",
+        "fileName": "palm_1_big.png",
+        "yOffset": -100,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x07",
+        "key": "palm_2_big",
+        "fileName": "palm_2_big.png",
+        "yOffset": -100,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x08",
+        "key": "palm_3_big",
+        "fileName": "palm_3_big.png",
+        "yOffset": -100,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x09",
+        "key": "palm_4_big",
+        "fileName": "palm_4_big.png",
+        "yOffset": -100,
+        "xScale": 2,
+        "yScale": 2
+    },
+    {
+        "typeId": "0x10",
+        "key": "stone_1",
+        "fileName": "stone_1.png"
+    },
+    {
+        "typeId": "0x11",
+        "key": "stone_2",
+        "fileName": "stone_2.png"
+    },
+    {
+        "typeId": "0x12",
+        "key": "stone_3",
+        "fileName": "stone_3.png"
+    },
+    {
+        "typeId": "0x13",
+        "key": "stone_4",
+        "fileName": "stone_4.png"
+    },
+    {
+        "typeId": "0x14",
+        "key": "stone_5",
+        "fileName": "stone_5.png"
+    },
+    {
+        "typeId": "0x15",
+        "key": "stone_6",
+        "fileName": "stone_6.png"
+    },
+    {
+        "typeId": "0x16",
+        "key": "stone_7_big_bl",
+        "fileName": "stone_7_big_bl.png",
+        "yOffset": -32
+    },
+    {
+        "typeId": "0x17",
+        "key": "stone_7_big_br",
+        "fileName": "stone_7_big_br.png",
+        "yOffset": -32
+    },
+    {
+        "typeId": "0x18",
+        "key": "stone_7_big_tl",
+        "fileName": "stone_7_big_tl.png",
+        "yOffset": -32
+    },
+    {
+        "typeId": "0x19",
+        "key": "stone_7_big_tr",
+        "fileName": "stone_7_big_tr.png",
+        "yOffset": -32
+    }
+]

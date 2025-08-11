@@ -1,0 +1,2 @@
+web: java -jar websocket/target/launchmmo-server.jar --server.port=$PORT
+
