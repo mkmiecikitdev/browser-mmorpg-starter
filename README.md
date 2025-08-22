@@ -1,15 +1,31 @@
 # Forge Your 2D MMO - Starter Kit
 
-This repository contains everything you need to run a **browser-based MMO starter kit**:  
-- **Backend**: Java 21 + Spring WebFlux  
-- **Frontend**: React + Phaser  
+This repository contains everything you need to run a **browser-based MMO starter kit**:
+
+- **Backend**: Java 21 + Spring WebFlux
+- **Frontend**: React + Phaser
 - **Database**: MongoDB (via Docker)
 
-You can run services individually (frontend / backend) or the whole stack with Docker Compose.
+---
+
+## 🚀 Quick Start
+
+Run the entire stack in development mode:
+
+```bash
+git clone <this-repo-url>
+cd <this-repo>
+docker compose up --build
+```
+
+- Frontend → [http://localhost:3000](http://localhost:3000)
+- Backend → [http://localhost:8080](http://localhost:8080)
+- MongoDB → `localhost:27017`
 
 ---
 
 ## 🔹 Prerequisites
+
 - [Node.js](https://nodejs.org/) (v18+ recommended)
 - [Java JDK 21](https://adoptium.net/) (for Spring backend)
 - [Maven Wrapper](https://maven.apache.org/wrapper/) (`./mvnw` is already included)
@@ -17,7 +33,29 @@ You can run services individually (frontend / backend) or the whole stack with D
 
 ---
 
-## 1. Run the browser client (frontend only)
+## 1. Run the full stack with Docker Compose
+
+### Development mode (with live reload)
+
+```bash
+docker compose up --build
+```
+
+### Production mode (optimized containers)
+
+```bash
+MODE=prod docker compose up -d --build
+```
+
+Stack runs on:
+
+- **Frontend** → [http://localhost:3000](http://localhost:3000)
+- **Backend** → [http://localhost:8080](http://localhost:8080)
+- **MongoDB** → `localhost:27017`
+
+---
+
+## 2. Run the browser client (frontend only)
 
 ```bash
 cd browser-client
@@ -29,7 +67,7 @@ Runs on [http://localhost:3000](http://localhost:3000)
 
 ---
 
-## 2. Run the server (backend only)
+## 3. Run the server (backend only)
 
 ```bash
 cd server
@@ -40,28 +78,10 @@ Runs on [http://localhost:8080](http://localhost:8080)
 
 ---
 
-## 3. Run the full stack with Docker Compose
-
-### Development mode (with live reload)
-```bash
-docker compose up --build
-```
-
-### Production mode (optimized containers)
-```bash
-MODE=prod docker compose up -d --build
-```
-
-Stack runs on:  
-- **Frontend** → [http://localhost:3000](http://localhost:3000)  
-- **Backend** → [http://localhost:8080](http://localhost:8080)  
-- **MongoDB** → `localhost:27017`
-
----
-
 ## 4. Clean up containers & database
 
 To stop and remove all containers **with MongoDB data**:
+
 ```bash
 docker compose down -v
 ```
@@ -71,6 +91,7 @@ docker compose down -v
 ## ✅ Health checks
 
 Each service has built-in healthchecks:
+
 - Browser client → `http://localhost:3000`
 - Server → `http://localhost:8080`
 - MongoDB → waits for startup before the backend runs
@@ -97,10 +118,11 @@ For production, you should use **MongoDB Atlas** (or any managed MongoDB service
 ## ⚠️ Troubleshooting
 
 - If you see errors about **ports already in use** (`3000`, `8080`, `27017`), update the `ports` section in `docker-compose.yml`, for example:
+
   ```yaml
   ports:
-    - "3001:3000"   # frontend
-    - "8081:8080"   # backend
+    - "3001:3000" # frontend
+    - "8081:8080" # backend
     - "27018:27017" # mongo
   ```
 
@@ -110,6 +132,7 @@ For production, you should use **MongoDB Atlas** (or any managed MongoDB service
 ---
 
 ## 📝 Notes
+
 - Environment variables for the backend are stored in `server/.env_server` (required).
 - Initial MongoDB setup script: [`mongodb-init.sh`](./mongodb-init.sh)
 - Data is persisted in a named Docker volume `mongodb_data`.
