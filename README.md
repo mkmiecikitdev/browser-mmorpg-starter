@@ -103,12 +103,22 @@ Each service has built-in healthchecks:
 For production, you should use **MongoDB Atlas** (or any managed MongoDB service) instead of the local container.
 
 1. Create a MongoDB cluster on [MongoDB Atlas](https://www.mongodb.com/atlas/database).
-2. Update your `server/.env_server` file with the new connection string, for example:
+2. Update your `server/.env_server` file with your Atlas credentials, for example:
+
+   ```env
+   JWT_SECRET="your-secure-secret"
+   MONGO_USER=atlasUser
+   MONGO_PASS=yourAtlasPassword
+   MONGO_DB=evoloria
+   MONGO_HOST=cluster0.abcd123.mongodb.net
+   MONGO_PORT=27017
    ```
-   SPRING_DATA_MONGODB_URI=mongodb+srv://<user>:<password>@<cluster-url>/mmo
-   ```
-3. Disable the local `mongodb` service in `docker-compose.yml` or remove it entirely.
+
+   > Note: `spring.data.mongodb.uri` in `application.properties` will automatically use these values.
+
+3. Remove or disable the local `mongodb` service in `docker-compose.yml`.
 4. Rebuild and restart the stack:
+
    ```bash
    MODE=prod docker compose up -d --build
    ```
@@ -134,5 +144,14 @@ For production, you should use **MongoDB Atlas** (or any managed MongoDB service
 ## 📝 Notes
 
 - Environment variables for the backend are stored in `server/.env_server` (required).
+- Example `.env_server` for local dev:
+  ```env
+  JWT_SECRET="my-very-long-secret-key-that-is-at-least-32-bytes!"
+  MONGO_USER=backend
+  MONGO_PASS=YFyxb9ZPnhoj
+  MONGO_DB=evoloria
+  MONGO_HOST=mongodb
+  MONGO_PORT=27017
+  ```
 - Initial MongoDB setup script: [`mongodb-init.sh`](./mongodb-init.sh)
 - Data is persisted in a named Docker volume `mongodb_data`.
