@@ -1,0 +1,95 @@
+services:
+  browser-client:
+    container_name: browser-client
+    restart: unless-stopped
+    build:
+      context: ./browser-client
+      dockerfile: Dockerfile
+      target: "${MODE:-dev}"
+    develop:
+      watch:
+        - action: sync
+          path: ./browser-client/src
+          target: /src
+          ignore:
+            - node_modules
+        - action: rebuild
+          path: ./browser-client
+    image: browser-client:1.0.0
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    ports:
+      - "3000:3000"
+    networks:
+      - app_network
+  server:
+    container_name: server
+    restart: unless-stopped
+    env_file:
+      - path: ./server/.env_server
+        required: true
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+      target: "${MODE:-dev}"
+    develop:
+      watch:
+        - action: sync
+          path: ./server/websocket/src
+          target: /app/src
+        - action: sync
+          path: ./server/websocket/src/pom.xml
+          target: /app/pom.xml
+        - action: rebuild
+          path: ./server
+    image: server:1.0.0
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    ports:
+      - "8080:8080"
+    networks:
+      - db_network
+      - app_network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+        restart: true
+  mongodb:
+    container_name: mongodb
+    image: mongodb/mongodb-atlas-local:7.0.22
+    restart: unless-stopped
+    env_file:
+      - path: ./server/.env_server
+        required: true
+    environment:
+      - MONGODB_INITDB_ROOT_USERNAME=root
+      - MONGODB_INITDB_ROOT_PASSWORD=root
+      - RUNNER_LOG_FILE=/dev/stderr
+    ports:
+      - "27017:27017"
+    networks:
+      - db_network
+    volumes:
+      - mongodb_data:/data/db:rw
+      - ./mongodb-init.sh:/docker-entrypoint-initdb.d/mongodb-init.sh
+
+networks:
+  db_network:
+    driver: bridge
+    enable_ipv6: false
+  app_network:
+    driver: bridge
+    enable_ipv6: false
+
+volumes:
+  mongodb_data:
+    driver: local
+    name: mongodb_data 
