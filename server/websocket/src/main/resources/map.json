@@ -83528,7 +83528,10 @@
       },
       "tileTypeId": 0,
       "obstacleTypeId": null,
-      "monster": null
+      "monster": {
+        "typeId": 1,
+        "respawnTimeInSec": 10
+      }
     },
     {
       "position": {
