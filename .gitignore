@@ -45,6 +45,11 @@ build/
 # production
 /build
 
+# environment files with secrets (commit only the *.example templates)
+.env
+.env_server
+.env*.local
+
 # misc
 .DS_Store
 .env.local
