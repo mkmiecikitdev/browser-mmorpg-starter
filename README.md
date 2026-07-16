@@ -19,18 +19,21 @@ I documented the design and implementation of this project in a blog series, sta
 git clone https://github.com/mkmiecikitdev/browser-mmorpg-starter.git
 cd browser-mmorpg-starter
 
-# Create local env files from the templates and fill in your own values
+# Create local env files from the templates
 cp server/.env_server.example server/.env_server
 cp browser-client/.env.example browser-client/.env
+
+# Open server/.env_server and replace every CHANGEME value
+# (generate the JWT secret with: openssl rand -base64 48)
 
 docker compose up --build
 ```
 
 - Frontend → [http://localhost:3000](http://localhost:3000)
 - Backend → [http://localhost:8080](http://localhost:8080)
-- MongoDB → `localhost:27017`
+- MongoDB → `127.0.0.1:27017` (bound to localhost only)
 
-> `server/.env_server` and `browser-client/.env` are gitignored — never commit real secrets. Generate your own `JWT_SECRET` (at least 32 bytes) and pick your own `MONGO_PASS`.
+> `server/.env_server` and `browser-client/.env` are gitignored — never commit real secrets. The database user and credentials are created inside the local MongoDB container on its **first** start, so if you change them later, reset the database with `docker compose down -v` and start again.
 
 ## Prerequisites
 
@@ -56,7 +59,7 @@ Stack runs on:
 
 - **Frontend** → [http://localhost:3000](http://localhost:3000)
 - **Backend** → [http://localhost:8080](http://localhost:8080)
-- **MongoDB** → `localhost:27017`
+- **MongoDB** → `127.0.0.1:27017` (bound to localhost only)
 
 ## 2. Run the browser client (frontend only)
 
@@ -95,30 +98,13 @@ Each service has built-in healthchecks:
 - Server → `http://localhost:8080`
 - MongoDB → waits for startup before the backend runs
 
-## 🛠️ Production setup (MongoDB in the cloud)
+## 🛠️ Deploying beyond local
 
-For production, you should use **MongoDB Atlas** (or any managed MongoDB service) instead of the local container.
+This template is intentionally local-first and has no ties to any cloud provider. If you deploy it somewhere real:
 
-1. Create a MongoDB cluster on [MongoDB Atlas](https://www.mongodb.com/atlas/database).
-2. Update your `server/.env_server` file with your Atlas credentials, for example:
-
-   ```env
-   JWT_SECRET=please-generate-a-random-secret-at-least-32-bytes-long
-   MONGO_USER=atlasUser
-   MONGO_PASS=yourAtlasPassword
-   MONGO_DB=evoloria
-   MONGO_HOST=cluster0.abcd123.mongodb.net
-   MONGO_PORT=27017
-   ```
-
-   > Note: `spring.data.mongodb.uri` in `application.properties` will automatically use these values.
-
-3. Remove or disable the local `mongodb` service in `docker-compose.yml`.
-4. Rebuild and restart the stack:
-
-   ```bash
-   MODE=prod docker compose up -d --build
-   ```
+- Point the backend at your own MongoDB by overriding `MONGO_HOST`, `MONGO_PORT`, `MONGO_USER`, `MONGO_PASS` and `MONGO_DB` (the connection string in `application.properties` is built from these), and remove the local `mongodb` service from `docker-compose.yml`.
+- Set the env vars through your deployment platform's secret management — never commit them.
+- Use a freshly generated `JWT_SECRET` per environment.
 
 ## ⚠️ Troubleshooting
 
@@ -128,7 +114,7 @@ For production, you should use **MongoDB Atlas** (or any managed MongoDB service
   ports:
     - "3001:3000" # frontend
     - "8081:8080" # backend
-    - "27018:27017" # mongo
+    - "127.0.0.1:27018:27017" # mongo
   ```
 
 - If problems persist, [open an issue](https://github.com/mkmiecikitdev/browser-mmorpg-starter/issues).

@@ -79,7 +79,7 @@
     </dependencies>
 
     <build>
-        <finalName>launchmmo-server</finalName>
+        <finalName>mmorpg-server</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

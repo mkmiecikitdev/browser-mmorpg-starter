@@ -15,6 +15,9 @@ public class ReactiveMongoConfig extends AbstractReactiveMongoConfiguration {
     @Value("${spring.data.mongodb.uri}")
     private String url;
 
+    @Value("${MONGO_DB}")
+    private String databaseName;
+
     @Bean
     ReactiveMongoTransactionManager transactionManager(ReactiveMongoDatabaseFactory dbFactory) {
         return new ReactiveMongoTransactionManager(dbFactory);
@@ -28,6 +31,6 @@ public class ReactiveMongoConfig extends AbstractReactiveMongoConfiguration {
 
     @Override
     protected String getDatabaseName() {
-        return "evoloria";
+        return databaseName;
     }
 }

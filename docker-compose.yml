@@ -65,17 +65,19 @@ services:
         restart: true
   mongodb:
     container_name: mongodb
+    # mongodb-atlas-local runs entirely on your machine (single-node replica set,
+    # needed for transactions) — no cloud account involved.
     image: mongodb/mongodb-atlas-local:7.0.22
     restart: unless-stopped
+    # Root and app credentials come from server/.env_server (see the .example template)
     env_file:
       - path: ./server/.env_server
         required: true
     environment:
-      - MONGODB_INITDB_ROOT_USERNAME=root
-      - MONGODB_INITDB_ROOT_PASSWORD=root
       - RUNNER_LOG_FILE=/dev/stderr
     ports:
-      - "27017:27017"
+      # Bound to localhost only — don't expose the dev database to your network
+      - "127.0.0.1:27017:27017"
     networks:
       - db_network
     volumes:
