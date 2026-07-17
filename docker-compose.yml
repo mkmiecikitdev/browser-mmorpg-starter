@@ -1,6 +1,8 @@
+# No `container_name` on any service — Compose prefixes container names with
+# the project name, so this stack never collides with other containers on the
+# machine. Services still reach each other by service name (e.g. MONGO_HOST=mongodb).
 services:
   browser-client:
-    container_name: browser-client
     restart: unless-stopped
     build:
       context: ./browser-client
@@ -8,26 +10,29 @@ services:
       target: "${MODE:-dev}"
     develop:
       watch:
+        # Live reload (dev mode): sync sources into the container, where the
+        # dev server watches /app/src and /app/public
         - action: sync
           path: ./browser-client/src
-          target: /src
-          ignore:
-            - node_modules
+          target: /app/src
+        - action: sync
+          path: ./browser-client/public
+          target: /app/public
         - action: rebuild
-          path: ./browser-client
+          path: ./browser-client/package.json
     image: browser-client:1.0.0
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      # Both dev (react-scripts) and prod (nginx) serve on port 3000
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
       interval: 30s
       timeout: 3s
       retries: 3
-      start_period: 10s
+      start_period: 60s
     ports:
       - "3000:3000"
     networks:
       - app_network
   server:
-    container_name: server
     restart: unless-stopped
     # Create this file first: cp server/.env_server.example server/.env_server
     env_file:
@@ -39,21 +44,19 @@ services:
       target: "${MODE:-dev}"
     develop:
       watch:
-        - action: sync
-          path: ./server/websocket/src
-          target: /app/src
-        - action: sync
-          path: ./server/websocket/src/pom.xml
-          target: /app/pom.xml
+        # The container runs a prebuilt jar, so source changes need a rebuild
+        # (Docker's layer cache keeps Maven dependencies, so it's incremental)
         - action: rebuild
           path: ./server
+          ignore:
+            - "**/target"
     image: server:1.0.0
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/actuator/health"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 15s
+      start_period: 30s
     ports:
       - "8080:8080"
     networks:
@@ -64,7 +67,10 @@ services:
         condition: service_healthy
         restart: true
   mongodb:
-    container_name: mongodb
+    # Stable hostname is required: the image names the replica set after the
+    # container hostname, and a recreated container with a random hostname
+    # would no longer match the config stored in the data volume.
+    hostname: mongodb
     # mongodb-atlas-local runs entirely on your machine (single-node replica set,
     # needed for transactions) — no cloud account involved.
     image: mongodb/mongodb-atlas-local:7.0.22
@@ -81,7 +87,10 @@ services:
     networks:
       - db_network
     volumes:
+      # Data and config (replica-set keyfile) must be persisted together —
+      # losing the keyfile while keeping the data prevents mongod from starting.
       - mongodb_data:/data/db:rw
+      - mongodb_config:/data/configdb:rw
       - ./mongodb-init.sh:/docker-entrypoint-initdb.d/mongodb-init.sh
 
 networks:
@@ -92,7 +101,10 @@ networks:
     driver: bridge
     enable_ipv6: false
 
+# No explicit `name:` — Compose prefixes volumes with the project name,
+# so different checkouts/projects never collide on the same volume.
 volumes:
   mongodb_data:
     driver: local
-    name: mongodb_data 
+  mongodb_config:
+    driver: local
